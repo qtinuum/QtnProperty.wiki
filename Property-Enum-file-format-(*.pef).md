@@ -1,4 +1,4 @@
-Defining property sets is very similar with defining GUI elements. In most cases it's just hierarchy of objects with attributes. Now many GUI frameworks allow define GUI stuff using declarative language (like QML in Qt or XAML in .NET) in contrast of imperative C++ code.
+Defining property sets is a very similar with defining GUI elements. In most cases it's just hierarchy of objects with attributes. Now many GUI frameworks allow define GUI stuff using declarative language (like QML in Qt or XAML in .NET) in contrast of imperative C++ code.
 
 So PEF format was introduced to help users to define properties in declarative way.
 
@@ -29,7 +29,7 @@ Let's consider the following example. Here is a simple property set with three s
     textColor->setValue(QColor(0, 0, 0));
 ```
 
-This code has a lot of redundancy and can be represented in more compact and elegant way using PEF (TextAttribues.pef):
+This code has a lot of redundancy and can be represented in more compact and elegant way using PEF ([TextAttribues.pef](Docs/Example/TextAttributes.pef)):
 
 ```C++
 #include "Core/PropertyCore.h"
