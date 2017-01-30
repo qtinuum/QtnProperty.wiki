@@ -29,7 +29,7 @@ Let's consider the following example. Here is a simple property set with three s
     textColor->setValue(QColor(0, 0, 0));
 ```
 
-This code has a lot of redundancy and can be represented in more compact and elegant way using PEF ([TextAttribues.pef](Docs/Example/TextAttributes.pef)):
+This code has a lot of redundancy and can be represented in more compact and elegant way using PEF ([TextAttribues.pef](https://github.com/lexxmark/QtnProperty/blob/master/Docs/Example/TextAttributes.pef)):
 
 ```C++
 #include "Core/PropertyCore.h"
