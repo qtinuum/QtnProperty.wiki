@@ -61,4 +61,4 @@ QtnPEG (Property/Enum Generator) executable converts *.pef file info C++ code. F
 ```C++
 QtnPEG.exe TextAttrubutes.pef 
 ```
-will produce TextAttributes.pef.h and TextAttributes.pef.cpp files where QtnPropertySetTextAttributes class is declared and implemented.
+will produce [TextAttributes.pef.h](https://github.com/lexxmark/QtnProperty/blob/master/Docs/Example/TextAttributes.pef.h) and [TextAttributes.pef.cpp](https://github.com/lexxmark/QtnProperty/blob/master/Docs/Example/TextAttributes.pef.cpp) files where QtnPropertySetTextAttributes class is declared and implemented.
