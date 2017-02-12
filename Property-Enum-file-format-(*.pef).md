@@ -77,6 +77,16 @@ will include "foo.h" file into generated *.h file.
 ```
 will include "foo.h" into generated *.cpp file
 
+#Comments
+You can use C++ comments in PEF file.
+```
+// this will comment till the end of line
+
+/*
+this will comment a block of text
+*/
+```
+
 #C++ code
 You can inject any C++ code into generated files using the following constructions:
 ```
