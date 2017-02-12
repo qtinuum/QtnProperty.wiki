@@ -82,16 +82,17 @@ You can inject any C++ code into generated files using the following constructio
 ```
 code_h
 {
-// this code goes into header file
-std::string foo();
+    // this code goes into header file
+    std::string foo();
 }
+
 code_cpp
 {
-// this code goes into source file
-std::string foo()
-{
-    return "Hello from foo"s;
-}
+    // this code goes into source file
+    std::string foo()
+    {
+        return "Hello from foo"s;
+    }
 }
 ``` 
 
