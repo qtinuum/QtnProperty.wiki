@@ -56,6 +56,12 @@ property_set TextAttributes
     }
 }
 ```
+QtnPEG (Property/Enum Generator) executable converts *.pef file info C++ code. For example
+```C++
+QtnPEG.exe TextAttrubutes.pef 
+```
+will produce [TextAttributes.pef.h](https://github.com/lexxmark/QtnProperty/blob/master/Docs/Example/TextAttributes.pef.h) and [TextAttributes.pef.cpp](https://github.com/lexxmark/QtnProperty/blob/master/Docs/Example/TextAttributes.pef.cpp) files where QtnPropertySetTextAttributes class is declared and implemented.
+
 
 PEF files consist of several parts. Each part is optional.
 #Includes
@@ -74,11 +80,18 @@ will include "foo.h" into generated *.cpp file
 #C++ code
 You can inject any C++ code into generated files using the following constructions:
 ```
-
+code_h
+{
+// this code goes into header file
+std::string foo();
+}
+code_cpp
+{
+// this code goes into source file
+std::string foo()
+{
+    return "Hello from foo"s;
+}
+}
 ``` 
 
-QtnPEG (Property/Enum Generator) executable converts *.pef file info C++ code. For example
-```C++
-QtnPEG.exe TextAttrubutes.pef 
-```
-will produce [TextAttributes.pef.h](https://github.com/lexxmark/QtnProperty/blob/master/Docs/Example/TextAttributes.pef.h) and [TextAttributes.pef.cpp](https://github.com/lexxmark/QtnProperty/blob/master/Docs/Example/TextAttributes.pef.cpp) files where QtnPropertySetTextAttributes class is declared and implemented.
