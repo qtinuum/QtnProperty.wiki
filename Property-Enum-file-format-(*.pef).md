@@ -57,6 +57,26 @@ property_set TextAttributes
 }
 ```
 
+PEF files consist of several parts. Each part is optional.
+#Includes
+To include some file in the generated *.h or *.cpp file you can use three include directives:
+```
+#include "foo.h"
+or
+#include_h "foo.h"
+```
+will include "foo.h" file into generated *.h file.
+```
+#include_cpp "foo.h"
+```
+will include "foo.h" into generated *.cpp file
+
+#C++ code
+You can inject any C++ code into generated files using the following constructions:
+```
+
+``` 
+
 QtnPEG (Property/Enum Generator) executable converts *.pef file info C++ code. For example
 ```C++
 QtnPEG.exe TextAttrubutes.pef 
