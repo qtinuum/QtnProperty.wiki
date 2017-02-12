@@ -198,3 +198,27 @@ This will produce C++ class for Foo property set:
         ...
     }
 ```
+In property set body you can define property set's attributes, sub properties, sub property sets and slots.
+#Attributes
+Attributes can be defined for property set, sub property or sub property set.   
+For example the code below:
+```
+    property_set Foo
+    {
+        description = tr("Detailed description");
+        state = QtnPropertyStateInvisible;
+    }
+```
+will generate the following C++ code:
+```
+    void QtnPropertySetFoo::init()
+    {
+        static QString Foo_name = tr("Foo");
+        setName(Foo_name);
+
+        setDescription(tr("Foo"));
+        setState(QtnPropertyStateInvisible);
+    }
+```
+So any line `attrName = attrValue;` will be converted into `setAttrName(attrValue);` call.
+
