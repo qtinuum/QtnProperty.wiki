@@ -181,7 +181,11 @@ Property set declaration consists of two big parts: header and body.
 ```
     property_set_header
     {
-        property_set_body
+        // list of any:
+        attribute
+        slot 
+        sub property
+        sub property set
     }
 ```
 The header declares property set's name followed by _property_set_ keyword:
@@ -198,7 +202,6 @@ This will produce C++ class for Foo property set:
         ...
     }
 ```
-In property set body you can define property set's attributes, sub properties, sub property sets and slots.
 #Attributes
 Attributes can be defined for property set, sub property or sub property set.   
 For example the code below:
@@ -221,4 +224,28 @@ will generate the following C++ code:
     }
 ```
 So any line `attrName = attrValue;` will be converted into `setAttrName(attrValue);` call.
+#Slots
 
+#Sub property
+Here is a schema of sub property declaration:
+```
+    PropertyType PropertyName
+    {
+        // list of any:
+        attribute
+        slot
+        delegate
+    }
+```
+For example:
+```
+    property_set Foo
+    {
+        Bool boolProp
+        {
+            description = "boolProp is a boolean property";
+            value = false;
+        }
+    }
+
+```
