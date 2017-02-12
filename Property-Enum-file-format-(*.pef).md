@@ -224,8 +224,6 @@ will generate the following C++ code:
     }
 ```
 So any line `attrName = attrValue;` will be converted into `setAttrName(attrValue);` call.
-#Slots
-
 #Sub property
 Here is a schema of sub property declaration:
 ```
@@ -247,5 +245,38 @@ For example:
             value = false;
         }
     }
-
 ```
+#Slots
+Any property and property set has two signals:
+* propertyWillChange - fired before property changing
+* propertyDidChange - fired after property changing
+In PEF file you can define slots for these signals.
+```
+    property_set Foo
+    {
+        Bool boolProp
+        {
+            slot propertyDidChange
+            {
+                if (reason & QtnPropertyChangeReasonValue)
+                    cout << "boolProperty has changed"; 
+            }
+        }
+
+        Int intProp
+        {
+            slot propertyDidChange
+            {
+                if (reason & QtnPropertyChangeReasonValue)
+                    cout << "intProperty has changed"; 
+            }
+        }
+
+       slot propertyDidChange
+       {
+           if (reason & QtnPropertyChangeReasonValue)
+               cout << "either boolProp or intProperty has changed"; 
+       }
+    }
+```
+Depending on where slot is defined it will be connected to different signals. In the example above the first two slots will be connected to the corresponding properties _boolProp_ and _intProp_ and the last slot will be connected to the Foo property set itself.
