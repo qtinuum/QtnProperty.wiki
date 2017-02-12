@@ -175,3 +175,12 @@ Here you can get a raw C++ enum using `COLOR::Enum` and access to enum values at
         assert(enumValueInfo->value() == COLOR::green);
     }
 ```
+#Property sets
+The main intend of PEF files is to declare property sets. You can declare one or more property sets in single PEF file.   
+Property set declaration consists of two big parts: header and body.
+```
+    property_set_header
+    {
+        property_set_body
+    }
+```
