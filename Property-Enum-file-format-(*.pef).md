@@ -176,11 +176,25 @@ Here you can get a raw C++ enum using `COLOR::Enum` and access to enum values at
     }
 ```
 #Property sets
-The main intend of PEF files is to declare property sets. You can declare one or more property sets in single PEF file.   
+The main intend of PEF files is to declare property sets. You can declare one or more property sets in a single PEF file.   
 Property set declaration consists of two big parts: header and body.
 ```
     property_set_header
     {
         property_set_body
+    }
+```
+The header declares property set's name followed by _property_set_ keyword:
+```
+    property_set Foo
+    {
+    }
+```
+This will produce C++ class for Foo property set:
+```
+    class QtnPropertySetFoo: public QtnPropertySet
+    {
+        Q_OBJECT
+        ...
     }
 ```
