@@ -126,7 +126,8 @@ public:
     static const QtnEnumInfo& info();
     static const unsigned int values_count = 4;
 };
-
+```
+```
 // source file code
 static QtnEnumInfo& create_COLOR_info()
 {
