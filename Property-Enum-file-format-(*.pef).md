@@ -96,3 +96,56 @@ code_cpp
 }
 ``` 
 
+#Enum declaration
+Raw C++ enum is not suitable for properties because doesn't have string representation of the enum values.
+PEF file allows you to declare enum which will be converted into C++ class with raw C++ enum and string values associated with values.
+The enum declaration below:
+```
+enum COLOR
+{
+    transparent(0, "transparent") hidden,
+    red (1, "red"),
+    blue (2, "blue"),
+    green (3, "green")
+}
+```
+will produce the following C++ code:
+```
+// header file code
+class COLOR
+{
+public:
+    enum Enum
+    {
+        transparent = 0,
+        red = 1,
+        blue = 2,
+        green = 3
+    };
+    
+    static const QtnEnumInfo& info();
+    static const unsigned int values_count = 4;
+};
+
+// source file code
+static QtnEnumInfo& create_COLOR_info()
+{
+    QVector<QtnEnumValueInfo> staticValues;
+    staticValues.append(QtnEnumValueInfo(COLOR::transparent, "transparent", "transparent", QtnEnumValueStateHidden));
+    staticValues.append(QtnEnumValueInfo(COLOR::red, "red", "red"));
+    staticValues.append(QtnEnumValueInfo(COLOR::blue, "blue", "blue"));
+    staticValues.append(QtnEnumValueInfo(COLOR::green, "green", "green"));
+    
+    static QtnEnumInfo enumInfo("COLOR", staticValues);
+    return enumInfo;
+}
+
+const QtnEnumInfo& COLOR::info()
+{
+    static QtnEnumInfo& enumInfo = create_COLOR_info();
+    return enumInfo;
+}
+```  
+Here is you get a raw C++ enum using `COLOR::Enum` and access to enum values attributes (strings and states) using `COLOR::info()`
+```
+```
