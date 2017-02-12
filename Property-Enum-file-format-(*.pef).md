@@ -280,3 +280,17 @@ In PEF file you can define slots for these signals.
     }
 ```
 Depending on where slot is defined it will be connected to different signals. In the example above the first two slots will be connected to the corresponding properties _boolProp_ and _intProp_ and the last slot will be connected to the Foo property set itself.
+#Delegates
+Properties can be displayed and edited in different ways in property view widget. So you can select particular delegate and its attributes to customize property appearance and edit facilities.
+For example this property will be edited by combobox with four items (the default delegate uses editbox as editor)
+```
+        QString StringFromListProperty
+        {
+            description = "QString property with list of accepted values (one, two, three, four).";
+            value = "two";
+            delegate List
+            {
+                items = QStringList() << "one" << "two" << "three" << "four";
+            }
+        }
+```
