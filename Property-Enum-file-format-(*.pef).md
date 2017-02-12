@@ -98,7 +98,7 @@ code_cpp
 
 #Enum declaration
 Raw C++ enum is not suitable for properties because doesn't have string representation of the enum values.
-PEF file allows you to declare enum which will be converted into C++ class with raw C++ enum and string values associated with values.
+PEF file allows you to declare enum which will be converted into C++ class with raw C++ enum and string values associated with values.   
 The enum declaration below:
 ```
 enum COLOR
@@ -146,6 +146,31 @@ const QtnEnumInfo& COLOR::info()
     return enumInfo;
 }
 ```  
-Here is you get a raw C++ enum using `COLOR::Enum` and access to enum values attributes (strings and states) using `COLOR::info()`
+Here you can get a raw C++ enum using `COLOR::Enum` and access to enum values attributes (strings and states) using `COLOR::info()`
 ```
+    // some examples of using COLOR
+    COLOR::Enum value = ...
+    ...
+    switch (value)
+    {
+        case COLOR::red:
+            // process red
+            break;
+        case COLOR::blue:
+            // process blue
+            break;
+        default:
+            // process other colors
+            break;
+    }
+
+    if (auto enumValueInfo = COLOR::info().findByValue(COLOR::green))
+    {
+        assert(enumValueInfo->name() == "green");
+    }
+
+    if (auto enumValueInfo = COLOR::info().findByName("green"))
+    {
+        assert(enumValueInfo->value() == COLOR::green);
+    }
 ```
