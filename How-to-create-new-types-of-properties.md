@@ -1,1 +1,1 @@
-To be done
+You can look at any particular property implementation to learn how to create new properties. For example see [PropertyBool.h](https://github.com/lexxmark/QtnProperty/blob/master/Core/Core/PropertyBool.h) and [PropertyBool.cpp](https://github.com/lexxmark/QtnProperty/blob/master/Core/Core/PropertyBool.cpp).   
