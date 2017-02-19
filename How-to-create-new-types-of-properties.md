@@ -1,5 +1,5 @@
 You can look at any particular property implementation to learn how to create new properties. For example see [PropertyBool.h](https://github.com/lexxmark/QtnProperty/blob/master/Core/Core/PropertyBool.h) and [PropertyBool.cpp](https://github.com/lexxmark/QtnProperty/blob/master/Core/Core/PropertyBool.cpp).   
----
+***
 Here I will briefly describe minimal requirements and helpful classes for new property classes.
----   
+***   
 Any property class must be derived from [QtnProperty](https://github.com/lexxmark/QtnProperty/blob/master/Core/Property.h) class. Usually I make three classes for one type (_bool_ in case of boolean properties), see PropertyBool.h file mentioned above. The first class _QtnPropertyBool_ stores _bool_ value by itself, the second one _QtnPropertyBoolCallback_ uses callbacks to retrieve and store _bool_ value. And finally _QtnPropertyBoolBase_ as base class for two previous classes. You are free to develop only one class _QtnPropertyFoo_ that stores value of _Foo_ type if you are not going to use callback properties.
