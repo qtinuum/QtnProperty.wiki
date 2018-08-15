@@ -1,0 +1,1 @@
+If you see "Delegate unknown" label instead you property value in QtnPropertyWidget that means you forgot to register delegate for that type of properties using QtnPropertyDelegateFactory::staticInstance().registerDelegateDefault(...) or QtnPropertyDelegateFactory::staticInstance().registerDelegate(...) calls.
